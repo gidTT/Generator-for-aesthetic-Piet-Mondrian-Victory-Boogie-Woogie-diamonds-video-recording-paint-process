@@ -1,13 +1,13 @@
-README (C) Loe Feijs and TU/e 2013.
+README (C) Loe Feijs and TU/e 2013. Extended and improved version by gidTT 16-Dec-2026
 
-The program runs in Processing 2.0
+The program runs in Processing 4.0
 Install Processing from Processing.org first.
 The code is in 10 files of type pde.
 The code files must be in one directory with the same name as the main file.
 Open the main file in Processing and press the Play button, or run by Sketch > Run. 
-The output can be captured as a pdf file by pressing key 'p' after circa 25 seconds of development.
+The output can be captured as a (SVG-ed) PDF file by pressing key 'p' after circa 25 seconds of development.
 Or it can be captured with PRINTSCREEN, copy-pasted into Microsoft Paint and stored as BMP file.
-The program was tested on Windows 7.
+The program was tested on Arch Linux.
 
 Code files:
 
@@ -36,12 +36,12 @@ The following keys control the behaviour of the program:
 'f' freeze (toggle)
 'g' grow one step (when frozen)
 'o' old look (toggle), add some speckles and rough edges - rather slow
-'p' print, create a pdf file in the same directory as the pde
+'p' print, create a PDF file in the same directory as the pde
 's' speedy(toggle), develop faster by skipping drawing steps
 't' tell, report all cells in ASCII in console area
 'x' x-ray (toggle), "rontgen", show gridlines and cell-centers
 'z' start all over (depending on seed, -1 is random, see first line in main file).
-
+'r' record video; stop when finished with 'r' again; this generates the PDF ('p' no longer needed when recording) 
 The following variables in the prelude of the main file could be set to true if desired:
 
 seed = 72; (-1 means random, note the reported seed in the console area)
