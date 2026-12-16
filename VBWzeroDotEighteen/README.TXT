@@ -1,4 +1,4 @@
-README (C) Loe Feijs and TU/e 2013. Extended and improved version by gidTT 16-Dec-2026
+README (C) Loe Feijs and TU/e 2013. Extended and improved version*) by gidTT 16-Dec-2026
 
 The program runs in Processing 4.0
 Install Processing from Processing.org first.
@@ -52,3 +52,13 @@ boolean oldlook = false;
 boolean boxing = false;
 boolean sketchFullScreen(){ return false;}
 
+*) Extended version, modified to run with Processing 4 (original version is Processing 2) and to make generated images more aesthetic. 
+
+also added video recording by storing 30 frames per second in frame-n where n is the seed (if seed >0) or random number (if seed -1). 
+Clear the frame-folder before creating an image with same 'n'. also improved seed initialization.
+
+Video is made from the frames by make-video.sh; it does not overwrite existing pdf nor png files. 
+
+To make videos from all frame-directories, use mk-videos.sh; 
+
+Hitting 'p' in the image window no longer needed; just hit 'r' and let it finish, takes about 15 seconds; then hit 'r' again to stop and generate the PDF of image. hitting 'r' again starts over, which is very convenient if you want to create several images in a row.
