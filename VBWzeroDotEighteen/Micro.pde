@@ -52,7 +52,7 @@ class Micro extends Cell{
                      b.verti = false;
                      b.clr = (PROB(0.6)) ? new Color(GRIS) : new Color(BLACK);
                 a.insert(b);
-            }   else exit();
+            }   else finishCell();
       }
       boolean largeEnough(){
                return xMax - xMin > 40

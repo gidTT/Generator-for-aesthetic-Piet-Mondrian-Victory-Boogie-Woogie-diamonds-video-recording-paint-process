@@ -346,7 +346,7 @@ final boolean verbose = false;
       }
            
       //APOPTOSIS
-      void exit(){
+      void finishCell(){
            if (parent != null)
                if (parent.cells != null)
                    for (int i = 0; i < parent.cells.length; i++)
@@ -358,7 +358,7 @@ final boolean verbose = false;
       //remove self if x,y outside lozenge
            if (  xMax < canvas.xMin(yCtr())
               || xMin > canvas.xMax(yCtr())
-              )  exit();
+              )  finishCell();
       }//end exitIfOutLier 
 
       //TRIGGERED ACTION

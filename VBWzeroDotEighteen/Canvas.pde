@@ -1,4 +1,4 @@
-//Copyright (C) <2013> <Loe Feijs and TU/e
+  //Copyright (C) <2013> <Loe Feijs and TU/e
 class Canvas extends Cell {
       final boolean verbose = false;
       
@@ -9,8 +9,13 @@ class Canvas extends Cell {
       int xMin(int y) { if (y < yCtr()) return xMin + (yCtr() - y); else return xMin + (y - yCtr()); }
       int xMax(int y) { if (y < yCtr()) return xMax - (yCtr() - y); else return xMax - (y - yCtr()); }
       int yMin(int x) { if (x < xCtr()) return yMin + (xCtr() - x); else return yMin + (x - xCtr()); }
-      int yMax(int x) { if (x < xCtr()) return yMax - (xCtr() - x); else return xMax - (x - xCtr()); }
- 
+//    int yMax(int x) { if (x < xCtr()) return yMax - (xCtr() - x); else return xMax - (x - xCtr()); }
+
+ int yMax(int x) {
+    if (x < xCtr()) return yMax - (xCtr() - x);
+    else return yMax - (x - xCtr());
+}
+
   //CONCEPTION
   Canvas(int x, int y){
          type = "Canvas";
@@ -46,7 +51,8 @@ class Canvas extends Cell {
        
        //and a downmost yellow/gris configuration
        q = new Quad(this);
-       q.setxy(xCtr(),yMax - RAND(50,100));
+       //q.setxy(xCtr(),yMax - RAND(50,100));
+       q.setxy(xCtr(),yMax - RAND(150,220));
        q.setup(true);
        insert(q);
 
@@ -234,4 +240,3 @@ class Canvas extends Cell {
        if (verbose) if (age % 500 == 0){ print("Canvas @"); println(age);}
   } 
 }//end Canvas
-

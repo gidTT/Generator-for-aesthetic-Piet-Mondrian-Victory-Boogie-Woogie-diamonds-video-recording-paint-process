@@ -1,20 +1,39 @@
 //Copyright (C) <2013> <Loe Feijs and TU/e
 import processing.pdf.*;
 
-int seed = 8738635; //choose any positive integer (-1 means random)
+int seed = 24031979; // -1; //79940250; //choose any positive integer (-1 means random)
 boolean speedy = false;
+boolean recording = false;
+int lastCapture = 0;
+String frameDir = "";
+
 boolean rontgen = false;
 boolean frozen = false; 
 boolean oldlook = false;
 boolean boxing = false;
-boolean sketchFullScreen(){ return false;}
+
 
 Canvas victory;
 int s; //seed
-void setup(){
-     if (displayHeight >= 1080) size(1000,1000); else size(900,900);  
-     s = int(random(10000000)); if (seed > 0) s = seed; 
-     randomSeed(s);   print("seed = "); println(s); 
+void settings(){
+     if (displayHeight >= 1080) size(1000,1000); else size(900,900);
+}
+
+void setup(){  
+     //s = int(random(10000000)); if (seed > 0) s = seed; 
+     //randomSeed(s);   print("seed = "); println(s);
+
+//s = seed > 0 ? seed : (int) (System.nanoTime() & 0x7fffffff);
+//randomSeed(s);
+
+if (seed > 0) {
+    s = seed;
+} else {
+    s = new java.security.SecureRandom().nextInt(Integer.MAX_VALUE);
+}
+randomSeed(s);
+println("seed = " + s);
+
      //two-stage random generation supports replay
      victory = new Canvas(width/2,height/2);
      victory.setup();
@@ -28,6 +47,11 @@ void draw(){
      }
      if (rontgen) 
          victory.rontgen();
+
+if (recording && millis() - lastCapture >= 33) {
+    saveFrame(frameDir + "/frame-####.png");
+    lastCapture = millis();
+      }
 }
 
 void keyPressed(){
@@ -66,4 +90,29 @@ void keyPressed(){
          oldlook = false;
          setup();
      }
+
+if (key == 'r') {
+    recording = !recording;
+
+    if (recording) {
+        setup();
+        frameDir = "frames-" + s;
+        new java.io.File(frameDir).mkdirs();
+        lastCapture = millis() - 33;
+        println("Recording started: " + frameDir);
+    } else {
+        println("Recording stopped.");
+
+        // Automatically export PDF
+        String file = "canvas" + Integer.toString(s);
+        println("Printing " + file + ".pdf ...");
+
+        beginRecord(PDF, file + ".pdf");
+        victory.draw(true);
+        endRecord();
+
+        println("PDF saved: " + file + ".pdf");
+    }
+
+}
 }
