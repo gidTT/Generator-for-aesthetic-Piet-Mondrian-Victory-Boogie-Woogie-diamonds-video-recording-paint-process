@@ -6,9 +6,16 @@ Derived from "Processing script by L.M.G Feijs for the "Elegante Algoritme" comp
 
 Python Version
 
-Also transpiled the Processing 4 sources to 'Monti' Python to be able to run the generator in a shell. Sadly there a little bug creaped into the transpilation and the images are not rendered completely.
-The beast who did the work refused to continue and asked to pay or to wait for 160 hours to accumulate more tokens. I add the unfinished Python code 'mvbw_gen-buggy.py'. 
+Also transpiled the Processing 4 sources to 'Monti' Python to be able to run the generator in a shell. Sadly there a little bug creaped into the transpilation with the effect, that the "Victory Boogie Woogies" images are not rendered completely. They remain unfinished - like Piet Mondrian. ;)
 
-Maybe in the meantime there is someone who as a few tokes to spare and sends me the corrected version. Thank you!
+The 'beast' who did the work refused to continue and asked to pay or to wait for 160 hours to accumulate more tokens. I add the unfinished Python code 'mvbw_gen-buggy.py'. 
+
+It's the debugging version which spits out a lot of diagnostics. Thus redirect the log to x.log for example:
+
+$ python3 mvbw_gen.py --seed 77777777 --steps 3000 -o x.png > x.log
+
+Be patient, caculation takes about a minute.
+
+Maybe in the meantime there is someone who has a few tokens to spare and sends me the corrected version. Thank you!
 
 In any case the Python version runs slower than the Processing 4 version (which uses Java byte code/JVM)
