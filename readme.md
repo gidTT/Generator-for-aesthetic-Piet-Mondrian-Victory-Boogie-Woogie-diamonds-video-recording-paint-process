@@ -10,7 +10,7 @@ Python Version
 
 Also transpiled the Processing 4 sources to 'Monti' Python to be able to run the generator in a shell. Sadly there a little bug creaped into the transpilation with the effect, that the "Victory Boogie Woogies" images are not rendered completely. They remain unfinished - like Piet Mondrian. ;)
 
-The 'beast' who did the work refused to continue and asked to pay or to wait for 160 hours to accumulate more tokens. I add the unfinished Python code 'mvbw_gen-buggy.py'. 
+The friendly 'beast' who did the work refused to continue and asked to pay or to wait for 160 hours to accumulate more tokens. I add the unfinished Python code 'mvbw_gen-buggy.py'. 
 
 It's the debugging version which spits out a lot of diagnostics. Thus redirect the log to x.log for example:
 
