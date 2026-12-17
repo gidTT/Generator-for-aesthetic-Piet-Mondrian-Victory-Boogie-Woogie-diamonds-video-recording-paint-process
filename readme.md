@@ -1,7 +1,9 @@
 Generator for aesthetic Piet Mondrian's "Victory Boogie Woogie" images - with optional video recording the paint process with in-depth analysis of Piet Mondrian’s work.
 
 Derived from "Processing script by L.M.G Feijs for the "Elegante Algoritme" competition of SETUP Utrecht", modified code from Porcessing 2 to make it compatible with Processing 4, see https://processing.org/, making few changes to get more appealing diamonds.
-see RESADME.TXT in <a href="https://github.com/gidTT/Generator-for-aesthetic-Piet-Mondrian-Victory-Boogie-Woogie-diamonds-video-recording-paint-process/tree/master/VBWzeroDotEighteen">VBWzeroDotEighteen</a>
+
+see README.TXT in <a href="https://github.com/gidTT/Generator-for-aesthetic-Piet-Mondrian-Victory-Boogie-Woogie-diamonds-video-recording-paint-process/tree/master/VBWzeroDotEighteen">VBWzeroDotEighteen</a>
+
 ---
 
 Python Version
