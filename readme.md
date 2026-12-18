@@ -24,11 +24,15 @@ Design documentation of the original: [Een Programma voor Victory Boogie Woogie.
 
 Open `VBWzeroDotEighteen.pde` in Processing 4 and press *Play*. Press `p` after about 25 seconds of development to get a PDF, or `r` to record a video (frames are stored as `frame-n`, and `make-video.sh` / `mk-videos.sh` turn them into a video). All keys are listed in the [README.TXT](VBWzeroDotEighteen/README.TXT).
 
-Many images can be produced unattended by running the sketch in a loop, using a small modification of the main file for unattended runs:
+Many images can be produced unattended. Set `boolean batch = true;` at the top of `VBWzeroDotEighteen.pde`. In this mode every run uses a random seed, develops for 1500 frames (2 growth steps per frame, so 3000 steps; the Python version uses the same number by default), writes `canvas<seed>.pdf` and exits. Then run the sketch in a loop:
 
 ```
-$ for i in $(seq 1 100); do processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
+$ for i in $(seq 1 n); do processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
 ```
+
+and replace `n` with the result of your available free disk space divided by 30 kB.
+
+With `batch = false` (the default) the sketch behaves as described above: fixed seed 24031979, and it keeps running until you close it.
 
 ---
 
