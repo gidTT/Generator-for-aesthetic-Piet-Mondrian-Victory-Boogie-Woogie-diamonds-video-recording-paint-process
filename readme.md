@@ -7,7 +7,9 @@ see README.TXT in <a href="https://github.com/gidTT/Generator-for-aesthetic-Piet
 ---
 
 Python Version 'mvbw_gen.py'
-
+<p align="center">
+  <img src="example_seed77777777.png" width="400" alt="Preview">
+</p>
 Also transpiled the Processing 4 sources to 'Monti' Python to be able to run the generator in a shell. The first version of the transpilation contained a bug that left the images
 unfinished - like Piet Mondrian's famous "Victory Boogie Woogie" painting. ;)
 
