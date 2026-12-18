@@ -35,10 +35,10 @@ and replace `n` with the result of your available free disk space divided by 30 
 Or if you don't want to see any sketch window during the batch run:
 
 ```
-for i in $(seq 1 n); do xvfb-run -a nice -n 19 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run done
+for i in $(seq 1 n); do xvfb-run -a nice -n 19 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
 ```
 
-"xvfb-run" gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. 
+"xvfb-run" (exists only on Linux) gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. 
 "nice -n 19" means assign lowest priority for the job.
 
 With `batch = false` (the default) the sketch behaves as described above: fixed seed 24031979, and it keeps running until you close it.
@@ -96,7 +96,7 @@ Notes:
 
 **Transpilation to Python.** For the generator itself AGY was asked to convert the Processing 4 sources to Python. It translated all nine classes in one go into a single script of about 1,550 lines and reported its first test run: seed 79940250, 1450 steps, 30 seconds, 311 cells. (The step count was AGY's own estimate of what is needed for all cells to finish growing; it is not taken from the Processing sources, which have no such limit.) Looking at the image, AGY itself judged it "severely flawed". It then looked for the cause, first suspecting the background colour, the draw order, activation times and the aspect-ratio rule of `rated()`, and measured that the Mini and Quad cells had stayed tiny. Its last diagnostic step narrowed the suspicion to the collision test `bumped_dir` and its `UPWARD` / `DNWARD` cases, "likely" blocking further growth. At that point AGY's usage quota ran out, with a reset only after about 160 hours.
 
-**The fix.** To avoid the wait, the bug was handed to Claude (Anthropic, Claude Sonnet 5.5, free version), which compared the Python line by line with the Processing sources in December 2026. It confirmed AGY's suspicion: in `Cell.bumped_dir()` six of the twelve corner tests of the `UPWARD` and `DNWARD` cases used the cell's own coordinates instead of the neighbour's, for example `self.contains(self.xMin, self.yMin)` instead of `self.contains(other.xMin, other.yMin)`. Such a test is always true, so every cell believed it had bumped into a neighbour and could not grow up or down. No error is raised; the cells simply stop growing, and the image stays unfinished, like Mondrian's *Victory Boogie Woogie* itself. [`core_fix.patch`](core_fix.patch) shows exactly the six corrected terms; [`mvbw_gen-buggy.py`](mvbw_gen-buggy.py) is the original transpilation, kept for reference.
+**The fix.** To avoid the wait, the bug was handed to Claude (Anthropic, Claude Sonnet 5.5, free version), which compared the Python line by line with the Processing sources in December 2026. It confirmed AGY's suspicion: in `Cell.bumped_dir()` six of the twelve corner tests of the `UPWARD` and `DNWARD` cases used the cell's own coordinates instead of the neighbour's, for example `self.contains(self.xMin, self.yMin)` instead of `self.contains(other.xMin, other.yMin)`. Such a test is always true, so every cell believed it had bumped into a neighbour and could not grow up or down. No error is raised; the cells simply stop growing, and the image stays unfinished, like Mondrian's *Victory Boogie Woogie* itself. Also the upper grey Quad cell is now subdivided after step 1100 like the lower grey cells (setupTOP() in Quad.pde), so the grey block in the upper right no longer stays empty. [`core_fix.patch`](core_fix.patch) shows exactly the six corrected terms; [`mvbw_gen-buggy.py`](mvbw_gen-buggy.py) is the original transpilation, kept for reference.
 
 The same pass also:
 
