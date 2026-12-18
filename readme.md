@@ -48,4 +48,7 @@ Notes:
 - Python's random generator differs from Processing's, so the same seed
   gives a different (but equivalent in style) image than the pde version.
 - The fix was verified by reading the logic and by viewing the output,
-  not by pixel comparison with the Java version.
+  not by pixel comparison with the Java version.  
+<p align="center">
+  <img src="example_seed77777777_boxed.png" width="400" alt="Preview">
+</p>
