@@ -1174,6 +1174,16 @@ class Quad(Cell):
             self.insert(c)
         if faux:
             self.setupBIS()
+        else:
+            self.setupTOP()
+
+    def setupTOP(self) -> None:
+        # The upper quadruple: its right-hand grey cell (cells[3]) grows into a big block
+        # that used to stay empty. Mark it for delayed subdivision, like the lower grey cells.
+        assert self.cells is not None
+        c3: Quad = self.cells[3]  # type: ignore[assignment]
+        c3.fillGrey = True
+        c3.midlifetrigger = 1100
 
     def setupBIS(self) -> None:
         assert self.cells is not None
