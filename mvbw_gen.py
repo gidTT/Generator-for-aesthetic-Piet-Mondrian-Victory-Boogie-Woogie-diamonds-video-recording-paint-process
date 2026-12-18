@@ -12,12 +12,14 @@ from __future__ import annotations
 
 import argparse
 import math
+import os
 import random
 import secrets
 import shutil
 import struct
 import subprocess
 import zlib
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 # Color labels (order matches Color.pde fresh() logic: RED=0 .. GRIS=5)
@@ -1610,12 +1612,18 @@ def generate_one(
     return canvas.count()
 
 
+def _init_worker(debug: bool) -> None:
+    """Make --debug effective in worker processes (needed with the spawn start method)."""
+    global DEBUG
+    DEBUG = debug
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Headless Python port of Loe Feijs's Victory Boogie Woogie (VBW) generator."
     )
     parser.add_argument("--seed", type=int, default=-1, help="Positive integer seed (-1 = random).")
-    parser.add_argument("--steps", type=int, default=1450, help="Growth steps to run (default: 1450).")
+    parser.add_argument("--steps", type=int, default=3000, help="Growth steps to run (default: 3000; the image stops changing at about 2500).")
     parser.add_argument("--size", type=int, default=1000, help="Canvas width/height in px (default: 1000).")
     parser.add_argument("-o", "--output", default=None, help="Output PNG path (default: canvas<seed>.png).")
     parser.add_argument(
@@ -1633,10 +1641,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--frames-dir", default=None, help="Optional directory to dump PNG frame sequence.")
     parser.add_argument("--debug", action="store_true", help="Print growth/purge diagnostics (very verbose).")
     parser.add_argument("--batch", type=int, default=1, help="Generate N random artworks unattended.")
+    parser.add_argument("--jobs", type=int, default=1, help="Parallel worker processes for --batch (0 = all CPUs, default: 1). One image is always computed by one process.")
     args = parser.parse_args(argv)
     global DEBUG
     DEBUG = args.debug
 
+    jobs = (os.cpu_count() or 1) if args.jobs == 0 else max(1, args.jobs)
+    if args.frames_dir and args.batch > 1:
+        parser.error("--frames-dir can only be used with --batch 1")
+
+    tasks = []
     for i in range(args.batch):
         seed = args.seed if (args.seed > 0 and args.batch == 1) else (1 + secrets.randbelow(2_147_483_646))
         out_png = Path(args.output) if (args.output and args.batch == 1) else Path(f"canvas{seed}.png")
@@ -1645,8 +1659,7 @@ def main(argv: list[str] | None = None) -> int:
             out_svg = out_png.with_suffix(".svg") if args.svg == "__AUTO__" else Path(args.svg)
         video_path = Path(args.video) if (args.video and args.batch == 1) else (Path(f"canvas{seed}.mp4") if args.video else None)
         frames_dir = Path(args.frames_dir) if args.frames_dir else None
-
-        count = generate_one(
+        kwargs = dict(
             seed=seed,
             steps=args.steps,
             size=args.size,
@@ -1659,7 +1672,25 @@ def main(argv: list[str] | None = None) -> int:
             frame_step=args.frame_step,
             frames_dir=frames_dir,
         )
-        print(f"[{i + 1}/{args.batch}] seed={seed} cells={count} -> {out_png}" + (f" (+ {out_svg})" if out_svg else "") + (f" (+ {video_path})" if video_path else ""))
+        tasks.append((i, kwargs))
+
+    def report(i: int, kw: dict, count: int) -> None:
+        print(
+            f"[{i + 1}/{args.batch}] seed={kw['seed']} cells={count} -> {kw['out_png']}"
+            + (f" (+ {kw['out_svg']})" if kw["out_svg"] else "")
+            + (f" (+ {kw['video_path']})" if kw["video_path"] else ""),
+            flush=True,
+        )
+
+    if jobs == 1 or len(tasks) == 1:
+        for i, kw in tasks:
+            report(i, kw, generate_one(**kw))
+    else:
+        with ProcessPoolExecutor(max_workers=min(jobs, len(tasks)), initializer=_init_worker, initargs=(args.debug,)) as pool:
+            futures = {pool.submit(generate_one, **kw): (i, kw) for i, kw in tasks}
+            for fut in as_completed(futures):
+                i, kw = futures[fut]
+                report(i, kw, fut.result())
 
     return 0
 
