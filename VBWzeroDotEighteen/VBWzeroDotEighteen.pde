@@ -1,7 +1,11 @@
 //Copyright (C) <2013> <Loe Feijs and TU/e
 import processing.pdf.*;
 
-int seed = 24031979; // -1; //79940250; //choose any positive integer (-1 means random)
+boolean batch = false; // true = unattended mode: random seed, after 1500 frames (= 3000 growth steps)
+                       // write canvas<seed>.pdf and exit; use it with:
+                       // for i in $(seq 1 n); do processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
+int seed = batch ? -1 : 24031979; // -1; //79940250; //choose any positive integer (-1 means random)
+int frames = 0;
 boolean speedy = false;
 boolean recording = false;
 int lastCapture = 0;
@@ -47,6 +51,17 @@ void draw(){
      }
      if (rontgen) 
          victory.rontgen();
+
+if (batch) {
+    frames++;
+    if (frames >= 1500) {
+        String file = "canvas" + Integer.toString(s);
+        beginRecord(PDF, file + ".pdf");
+        victory.draw(true);
+        endRecord();
+        exit();
+    }
+}
 
 if (recording && millis() - lastCapture >= 33) {
     saveFrame(frameDir + "/frame-####.png");

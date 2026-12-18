@@ -1,8 +1,8 @@
 //Copyright (C) <2013> <Loe Feijs and TU/e
 class Quad extends Cell{
 
-      //The lower faux quadruple subdivides its grey and yellow payload cells.
-      //The upper quadruple retains its original behaviour.
+      //The lower faux quadruple subdivides its grey and yellow payload cells,
+      //the upper quadruple only its right-hand grey cell.
       boolean fillGrey = false;
       boolean fillYellow = false;
 
@@ -43,7 +43,15 @@ class Quad extends Cell{
                 c.setxy(x,y,10,8);
                 insert(c);
            }
-           if (faux) setupBIS();
+           if (faux) setupBIS(); else setupTOP();
+      }
+
+      void setupTOP(){
+           //The upper quadruple: its right-hand grey cell (cells[3]) grows into a big block
+           //that used to stay empty. Mark it for delayed subdivision, like the lower grey cells.
+           //(To fill the left-hand grey cell too, repeat these two lines for cells[0].)
+           ((Quad)cells[3]).fillGrey = true;
+           cells[3].midlifetrigger = 1100;
       }
 
       void setupBIS(){
