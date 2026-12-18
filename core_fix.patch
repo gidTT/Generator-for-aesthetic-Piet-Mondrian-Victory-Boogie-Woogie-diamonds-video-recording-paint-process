@@ -1,0 +1,29 @@
+--- repo/mvbw_gen-buggy.py	2026-12-17 14:57:46.057968690 +0000
++++ core.py	2026-12-17 23:21:12.614203166 +0000
+@@ -317,20 +317,20 @@
+         elif richting == UPWARD:
+             b = (
+                 other.contains(self.xMin, self.yMax, eps)
+-                or self.contains(self.xMin, self.yMin, eps)
++                or self.contains(other.xMin, other.yMin, eps)
+                 or other.contains(x_mid, self.yMax, eps)
+-                or self.contains(ox_mid, self.yMin, eps)
++                or self.contains(ox_mid, other.yMin, eps)
+                 or other.contains(self.xMax, self.yMax, eps)
+-                or self.contains(other.xMax, self.yMin, eps)
++                or self.contains(other.xMax, other.yMin, eps)
+             )
+         elif richting == DNWARD:
+             b = (
+                 other.contains(self.xMin, self.yMin, eps)
+-                or self.contains(self.xMin, self.yMax, eps)
++                or self.contains(other.xMin, other.yMax, eps)
+                 or other.contains(x_mid, self.yMin, eps)
+-                or self.contains(ox_mid, self.yMax, eps)
++                or self.contains(ox_mid, other.yMax, eps)
+                 or other.contains(self.xMax, self.yMin, eps)
+-                or self.contains(other.xMax, self.yMax, eps)
++                or self.contains(other.xMax, other.yMax, eps)
+             )
+         else:
+             b = False
