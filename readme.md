@@ -30,7 +30,16 @@ Many images can be produced unattended. Set `boolean batch = true;` at the top o
 $ for i in $(seq 1 n); do processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
 ```
 
-and replace `n` with the result of your available free disk space divided by 30 kB.
+and replace `n` with the result of your available free disk space divided by 30 kB. (None of the PDFs will be bigger.)
+
+Or if you don't want to see any sketch window during the batch run:
+
+```
+for i in $(seq 1 n); do xvfb-run -a nice -n 19 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run done
+```
+
+"xvfb-run" gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. 
+"nice -n 19" means assign lowest priority for the job.
 
 With `batch = false` (the default) the sketch behaves as described above: fixed seed 24031979, and it keeps running until you close it.
 
