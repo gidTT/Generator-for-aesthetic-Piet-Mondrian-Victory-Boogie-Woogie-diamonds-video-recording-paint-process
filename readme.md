@@ -10,11 +10,12 @@ Python Version 'mvbw_gen.py'
 <p align="center">
   <img src="example_seed77777777.png" width="400" alt="Preview">
 </p>
+
 Also transpiled the Processing 4 sources to 'Monti' Python to be able to run the generator in a shell. The first version of the transpilation contained a bug that left the images
 unfinished - like Piet Mondrian's famous "Victory Boogie Woogie" painting. ;)
 
 The friendly 'beast' who did the transpilation work refused to continue and asked to pay or to wait for 160 hours to accumulate more tokens.
-Since i didn't want to wait several days, i chose an alternative friendly 'beast'* who found and corrected the bug, and backtested the result.
+Since i didn't want to wait several days, i chose an alternative friendly 'beast'* who found and corrected the bug, and tested the result by running it.
 
 Example usage: 
 
