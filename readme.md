@@ -48,6 +48,19 @@ With `batch = false` (the default) the sketch behaves as described above: fixed 
 
 ---
 
+## Processing PDFs
+
+`box-pdf.py` draw boxes around all (visible and occult) elements in a MVBW PDF.
+Usage:
+$ python3 box-pdf.py seednumber
+
+`make-triptych.py` combine three MVBW PDFs into a poster 90 x 30 / cm.
+Usage:
+$ python 3 make-triptych seed1 seed2 seed3
+$ python 3 make-triptych seed1-boxed seed2-boxed seed3-boxed
+
+---
+
 ## Python version `mvbw_gen.py`
 
 <p align="center">
