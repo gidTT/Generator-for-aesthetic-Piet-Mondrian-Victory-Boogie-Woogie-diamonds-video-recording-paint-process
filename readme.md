@@ -35,8 +35,11 @@ and replace `n` with the result of your available free disk space divided by 30 
 Or if you don't want to see any sketch window during the batch run:
 
 ```
-for i in $(seq 1 n); do xvfb-run -a nice -n 19 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run; done
-```
+seq 1 n | parallel -j 3 \
+  'xvfb-run -a nice -n 19 timeout 120 processing cli --sketch="$PWD/VBWzeroDotEighteen" --run'
+exit```
+
+"parallel - j 3" runs three sketch generation in parrallel. (three seems to ne a 'comfortable' value for a typical 2025 latop, like e.g., oʌouǝl L13 gen5 135u)
 
 "xvfb-run" (exists only on Linux) gives the sketch a virtual display—a separate, invisible screen—so Processing can create and draw in its window without opening it on your desktop. It won’t automatically appear in your normal window list. 
 "nice -n 19" means assign lowest priority for the job.
